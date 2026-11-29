@@ -1034,6 +1034,17 @@ function openGuidedSteps() {
 
     const visitorId = getAnonymousVisitorId();
     await flagsmith.identify(visitorId);
+const experimentFlag = flagsmith.getExperimentFlag("avora_experience");
+
+console.log("Avora experiment result:", {
+  enabled: experimentFlag ? experimentFlag.enabled : null,
+  value: experimentFlag ? experimentFlag.value : null,
+  variant: experimentFlag ? experimentFlag.variant : null,
+  enrolled: experimentFlag && experimentFlag.experiment
+    ? experimentFlag.experiment.inExperiment
+    : false
+});
+
 
     console.log("Avora Flagsmith initialized successfully.");
 
