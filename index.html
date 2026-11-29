@@ -1009,6 +1009,7 @@ function openGuidedSteps() {
 
     async function initialiseFlagsmith() {
       const featureBox = document.getElementById("flagsmith-feature");
+const guidedAssistant = document.getElementById("guided-assistant");
        
 featureBox.style.display = "none";
       try {
@@ -1019,7 +1020,7 @@ featureBox.style.display = "none";
         await flagsmith.init({
           //
           environmentID: "LKVeSPwWKtQKNt4toPVPGi",
-          enableEvents: true
+          enableEvents: true, 
           enableAnalytics: true
         });
 
