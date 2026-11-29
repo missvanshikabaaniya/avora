@@ -1007,26 +1007,8 @@ function openGuidedSteps() {
       }
     }
 
-    async function initialiseFlagsmith() {
-  const featureBox = document.getElementById("flagsmith-feature");
-  const guidedAssistant = document.getElementById("guided-assistant");
-
-  // Keep the main assistant visible for every visitor.
-  if (guidedAssistant) {
-    guidedAssistant.style.display = "block";
-  }
-
-  // Keep the separate experiment card hidden until the experiment is verified.
-  if (featureBox) {
-    featureBox.style.display = "none";
-  }
-
-  try {
-    if (!window.flagsmith) {
-      throw new Error("Flagsmith SDK did not load.");
-    }
-
-    
+ 
+   
 async function initialiseFlagsmith() {
   const guidedAssistant = document.getElementById("guided-assistant");
   const featureBox = document.getElementById("flagsmith-feature");
