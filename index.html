@@ -1051,10 +1051,11 @@ async function initialiseFlagsmith() {
       isEnrolled &&
       flagValue === "guided";
 
+    
     if (guidedAssistant) {
-      guidedAssistant.style.display =
-        isGuidedVariant ? "block" : "none";
+      guidedAssistant.style.display = "block";
     }
+
 
     console.log("Avora experiment result:", {
       visitorId: visitorId,
