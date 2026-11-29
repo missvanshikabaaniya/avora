@@ -1008,15 +1008,39 @@ function openGuidedSteps() {
     }
 
     async function initialiseFlagsmith() {
-      const featureBox = document.getElementById("flagsmith-feature");
-const guidedAssistant = document.getElementById("guided-assistant");
-       
-featureBox.style.display = "none";
-      try {
-        if (!window.flagsmith) {
-          throw new Error("Flagsmith SDK did not load. Check the SDK script connection.");
-        }
+  const featureBox = document.getElementById("flagsmith-feature");
+  const guidedAssistant = document.getElementById("guided-assistant");
 
+  // Keep the main assistant visible for every visitor.
+  if (guidedAssistant) {
+    guidedAssistant.style.display = "block";
+  }
+
+  // Keep the separate experiment card hidden until the experiment is verified.
+  if (featureBox) {
+    featureBox.style.display = "none";
+  }
+
+  try {
+    if (!window.flagsmith) {
+      throw new Error("Flagsmith SDK did not load.");
+    }
+
+    await flagsmith.init({
+      environmentID: "LKVeSPwWKtQKNt4toPVPGi",
+      enableEvents: true,
+      enableAnalytics: true
+    });
+
+    const visitorId = getAnonymousVisitorId();
+    await flagsmith.identify(visitorId);
+
+    console.log("Avora Flagsmith initialized successfully.");
+
+  } catch (error) {
+    console.error("Flagsmith initialisation error:", error);
+  }
+}
         await flagsmith.init({
           //
           environmentID: "LKVeSPwWKtQKNt4toPVPGi",
